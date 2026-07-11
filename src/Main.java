@@ -45,13 +45,17 @@ void main() {
                 System.out.println("Please place an order first.");
                 continue;
             }
-            System.out.println("Please enter payment method (1 - Cash , 2 - Card)");
+            System.out.println("Please enter payment method (1 - Cash , 2 - Card , 3- Valu)");
             int paymentChoice = scan.nextInt();
             if (paymentChoice ==1){
                 chosenPayment = new CashPayment();
-            } else if (paymentChoice == 2){
+            }else if (paymentChoice == 2){
             chosenPayment = new CardPayment();
-            }
+            }else if (paymentChoice == 3){
+            System.out.println("Enter number of installments: ");
+            int installments = scan.nextInt();
+            chosenPayment = new InstallmentByValuPayment(installments);
+        }
             System.out.println("Please enter Notification method (1 - Email , 2 - SMS)");
             int notificationChoice = scan.nextInt();
             if (notificationChoice ==1){
